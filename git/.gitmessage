@@ -1,0 +1,15 @@
+# Wrap at 72 chars. ################################## which is here:  #
+# type(scope): description
+
+Refs:
+# fix:
+# feat:
+# build:
+# chore:
+# ci:
+# docs:
+# style:
+# refactor:
+# perf:
+# test:
+# ops:

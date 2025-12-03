@@ -1,0 +1,117 @@
+" ideavimrc
+
+set scrolloff=5 " minimum number of lines above and below the cursor
+
+set clipboard+=unnamed " Add system clipboard
+
+set number " print the line number in front of each line
+set relativenumber " show the line number relative to the line with the cursor
+set idearefactormode=keep " keep the mode that was enabled before starting a refactoring
+set ideajoin " join command will be performed via IDE
+
+set hlsearch " highlight matches with the last search pattern
+set ignorecase " ignore case in search patterns
+set smartcase " no ignore case when pattern is uppercase
+set incsearch " show where search pattern typed so far matches
+set wrapscan " searches wrap around the end of file
+set gdefault " the :substitute flag 'g' is by default
+
+Plug 'machakann/vim-highlightedyank'
+Plug 'tpope/vim-commentary'
+Plug 'easymotion/vim-easymotion'
+
+set which-key " Enable which-key extension
+set notimeout " Disable which-key timeout, i.e. show the menu until you press a key
+let g:WhichKeyDesc_windows = "<leader>w  Windows"
+let g:WhichKeyDesc_windows_split_below = "<leader>ws split below"
+let g:WhichKeyDesc_windows_split_right = "<leader>wv split right"
+let g:WhichKeyDesc_windows_unsplit = "<leader>wu unsplit"
+let g:WhichKeyDesc_windows_hide_windows = "<leader>wx hide all windows"
+let g:WhichKeyDesc_windows_close = "<leader>wd close tab"
+let g:WhichKeyDesc_windows_move_window = "<leader>wm move to opposite tab group"
+
+" Set <Leader> to the space bar
+let mapleader = " "
+
+" Make Y behave like D and C, yanking till end of line
+nnoremap Y y$
+
+" Don't yank when deleting individual characters
+nnoremap x "_x
+nnoremap X "_X
+
+" Don't lose selection when indenting
+vnoremap < <gv
+vnoremap > >gv
+vnoremap = =gv
+
+" Move lines up and down in visual mode
+vnoremap J :m '>+1<CR>gv=gv
+vnoremap K :m '<-2<CR>gv=gv
+
+nmap <leader><leader> :noh<cr>
+
+nmap <leader>w <Action>(SaveAll)
+
+" Navigation
+
+nmap <leader>ge <Action>(GotoNextError)
+nmap <leader>gE <Action>(GotoPreviousError)
+
+nmap <leader>gd <Action>(GotoDeclaration)
+nmap <leader>gi <Action>(GotoImplementation)
+nmap <leader>gs <Action>(GotoSuperMethod)
+nmap <leader>gt <Action>(GotoTest)
+
+nmap <leader>gu <Action>(FindUsages)
+
+nmap <leader>gp <Action>(SelectInProjectView)
+
+" Window and Tab Management
+
+nmap <Backspace> <Action>(Back)
+nmap <S-Backspace> <Action>(Forward)
+
+nmap <TAB> <Action>(NextTab)
+nmap <S-TAB> <Action>(PreviousTab)
+
+nmap <leader>wd <Action>(CloseContent)
+nmap <leader>wx <Action>(HideAllWindows)
+
+nmap <leader>wv <Action>(MoveTabRight)
+nmap <leader>ws <Action>(MoveTabDown)
+nmap <leader>wm <Action>(MoveEditorToOppositeTabGroup)
+nmap <leader>wu <Action>(Unsplit)
+
+nnoremap <leader>wh <C-W>h
+nnoremap <leader>wj <C-W>j
+nnoremap <leader>wk <C-W>k
+nnoremap <leader>wl <C-W>l
+
+" Debugging
+
+nmap <leader>b <Action>(ToggleLineBreakpoint)
+nmap <leader>ee <Action>(EvaluateExpression)
+
+" Running
+
+nmap <leader>xr <Action>(Run)
+nmap <leader>xc <Action>(RunClass)
+nmap <leader>xf <Action>(ChooseRunConfiguration)
+nmap <leader>xd <Action>(Debug)
+
+" Refactoring
+
+nmap <leader>rr <Action>(RenameElement)
+nmap <leader>rip <Action>(IntroduceParameter)
+nmap <leader>riP <Action>(IntroduceProperty)
+vmap <leader>ref <Action>(ExtractFunction)
+nmap <leader>ril <Action>(Inline)
+
+" Code
+
+nmap <leader>f <Action>(ReformatCode)
+nmap <leader>o <Action>(OptimizeImports)
+
+nmap <leader>c <Action>(CommentByLineComment)
+vmap <leader>c <Action>(CommentByBlockComment)<ESC>

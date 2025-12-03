@@ -1,0 +1,12 @@
+# Ghostty Config
+
+command = fish --interactive
+shell-integration = fish
+
+theme = Catppuccin Latte
+
+window-padding-x = 8
+window-padding-y = 8
+
+font-family = FantasqueSansM Nerd Font
+font-size = 12

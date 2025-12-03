@@ -1,0 +1,143 @@
+# .gitconfig
+
+# See: https://jvns.ca/blog/2024/02/16/popular-git-config-options/
+# See: https://blog.gitbutler.com/how-git-core-devs-configure-git/
+
+[include]
+    path = ~/.gitconfig-user
+
+# Use Catppuccin colorscheme for delta
+# See: https://github.com/catppuccin/delta
+[include]
+    path = ~/.config/delta/themes/catppuccin.gitconfig
+
+[core]
+    # Use a goated editor for commit messages
+    editor = nvim
+    # For macos/Linux
+    # Convert CRLF to LF on commit but not the other way around
+    autocrlf = input
+    # The pager is what git uses to display the output of git diff, git log,
+    # git show, etc.
+    # See: https://dandavison.github.io/delta/
+    pager = delta
+    # Global gitignore file that applies to all repositories, for things like
+    # .idea or .DS_Store
+    excludesFiles = ~/.gitignore
+
+[init]
+    # Create a main branch instead of a master branch when creating a new repo
+    defaultBranch = main
+
+[commit]
+    # Add the whole commit diff in the text editor when typing the commit
+    # message, to help me remember what changed
+    verbose = true
+    # Use a template for commit messages
+    template = ~/.gitmessage
+
+[push]
+    # Tell `git push` to automatically push the current branch to a remote
+    # branch with the same name
+    default = simple
+    # Make it so when you first push a branch, it'll automatically set up
+    # remote tracking for it
+    autoSetupRemote = true
+    # Push new tags along with commits being pushed
+    followTags = true
+
+[fetch]
+    # Automatically delete remote tracking branches that have been deleted
+    prune = true
+    # Automatically delete remote tags that have been deleted
+    pruneTags = true
+    all = true
+
+[pull]
+    # Avoid accidentally creating a merge commit when running git pull on a
+    # branch where the upstream branch has diverged
+    # The equivalent of running git pull --rebase every time git pull is run
+    rebase = true
+
+[rebase]
+    # --autosquash always gets passed automatically to git rebase
+    # Combine all the fixup! commits with their targets
+    autoSquash = true
+    # --autostash always gets passed automatically to git rebase
+    # Run git stash before a git rebase and a git stash pop after
+    autoStash = true
+    # Make it much easier to rebase multiple stacked branches at a time
+    # See: https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/
+    updateRefs = true
+
+[diff]
+    # Handle code being moved/reordered better
+    # See: https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
+    algorithm = histogram
+    # Use different colors to highlight lines in diffs that have been moved
+    colorMoved = plain
+    # Replace a/ and b/ headers with i/ (index), w/ (working dir), c/ (commit)
+    mnemonicPrefix = true
+    # Detect if a file has been renamed
+    renames = true
+    # Include more context in diffs
+    context = 10
+
+[delta]
+    # Use Catppuccin colorscheme
+    # See: https://github.com/catppuccin/delta
+    features = catppuccin-latte
+    # Use n and N to move between diff sections
+    navigate = true
+    # Disable delta's auto-detection for terminal colors
+    light = true
+    # Enable line numbers
+    line-numbers = true
+
+[interactive]
+    # See: https://dandavison.github.io/delta/get-started.html
+    diffFilter = delta --color-only
+
+[merge]
+    # Make merge conflicts more readable
+    conflictstyle = zdiff3
+
+# See: https://git-scm.com/book/en/v2/Git-Tools-Rerere
+[rerere]
+    # Enable rerere ("reuse recovered resolution"), which remembers how you
+    # resolved merge conflicts during a git rebase and automatically resolves
+    # conflicts for you when it can
+    enabled = true
+    # Automatically re-apply the resolutions if it sees them again
+    # See: https://blog.gitbutler.com/git-tips-1-theres-a-git-config-for-that#reuse-recorded-resolution
+    autoupdate = true
+
+[help]
+    # By default git's autocorrect try to check for typos (like git ocmmit),
+    # but won't actually run the corrected command
+    # prompt runs autocorrect after prompting
+    # See: https://blog.gitbutler.com/why-is-git-autocorrect-too-fast-for-formula-one-drivers
+    autocorrect = prompt
+
+[log]
+    # Display dates as 2023-05-25 13:54:51 instead of Thu May 25 13:54:51 2023
+    date = iso
+
+[branch]
+    # Make `git branch` sort by most recently used branches instead of
+    # alphabetical, to make it easier to find branches
+    sort = -committerdate
+
+[color]
+    # Use terminal colors
+    ui = auto
+
+[column]
+    # Put the output of listing commands in a column format so I can see more
+    # per screen
+    ui = auto
+
+[tag]
+    # Sort tags by dotted version numbers as a series of integer values,
+    # instead of alphabetical
+    sort = version:refname
